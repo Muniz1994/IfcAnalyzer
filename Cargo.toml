@@ -2,6 +2,7 @@
 name = "ifc_analyzer"
 version = "0.1.0"
 edition = "2024"
+build = "build.rs"
 
 [dependencies]
 eframe = "0.34"
@@ -10,6 +11,9 @@ egui_extras = "0.34"
 walkdir = "2"
 rfd = "0.14"
 regex = "1"
+
+[build-dependencies]
+winres = "0.1"
 
 [profile.release]
 opt-level = 3

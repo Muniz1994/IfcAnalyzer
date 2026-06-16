@@ -474,12 +474,14 @@ fn show_dashboard(ui: &mut egui::Ui, stats: &AppStats) {
         return;
     }
 
+    // 1. Capture the true window width BEFORE the scroll area gives it infinity
+    let true_available_width = ui.available_width();
+
     egui::ScrollArea::horizontal()
         .id_salt("dashboard_hscroll")
         .show(ui, |ui| {
-            let min_w = ui.available_width();
-            ui.set_min_width(min_w/2.0);
-            ui.set_max_width(min_w/2.0);
+            // 2. Force the inner UI to not exceed the captured width
+            ui.set_max_width(true_available_width);
 
             // Pre-compute chart data before any UI allocations
             let geo_pct = stats.with_georeference * 100 / stats.total.max(1);
@@ -657,14 +659,17 @@ fn truncate_str(s: &str, max_chars: usize) -> String {
     out
 }
 
-fn stat_card(ui: &mut egui::Ui, label: &str, value: &str, color: Color32) {
-    ui.group(|ui| {
-        ui.set_min_width(90.0);
-        ui.vertical_centered(|ui| {
-            ui.label(RichText::new(value).size(28.0).color(color).strong());
-            ui.label(RichText::new(label).size(11.0));
+fn stat_card(ui: &mut egui::Ui, title: &str, value: &str, color: egui::Color32) {
+    // A Frame naturally shrinks to fit its contents unless told otherwise
+    egui::Frame::window(&ui.style())
+        .inner_margin(8.0)
+        .show(ui, |ui| {
+            // Use Align::Min so the text layout doesn't stretch the frame
+            ui.with_layout(egui::Layout::top_down(egui::Align::Min), |ui| {
+                ui.colored_label(color, title);
+                ui.heading(value);
+            });
         });
-    });
 }
 
 fn version_color(ver: &str) -> Color32 {
