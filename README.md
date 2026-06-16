@@ -98,10 +98,4 @@ build.rs         Windows resource icon embedding
 
 ## License
 
-Add your preferred license (for example MIT, Apache-2.0, or proprietary).
-
-## Contributing
-
-Issues and pull requests are welcome.
-
-If you contribute parser improvements, include sample IFC cases that demonstrate the change.
+MIT
