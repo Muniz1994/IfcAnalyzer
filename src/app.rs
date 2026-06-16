@@ -478,7 +478,8 @@ fn show_dashboard(ui: &mut egui::Ui, stats: &AppStats) {
         .id_salt("dashboard_hscroll")
         .show(ui, |ui| {
             let min_w = ui.available_width();
-            ui.set_min_width(min_w);
+            ui.set_min_width(min_w/2.0);
+            ui.set_max_width(min_w/2.0);
 
             // Pre-compute chart data before any UI allocations
             let geo_pct = stats.with_georeference * 100 / stats.total.max(1);
